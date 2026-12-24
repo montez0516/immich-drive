@@ -1,2 +1,22 @@
-**/venv
-**/__pycache__
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Package metadata
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example

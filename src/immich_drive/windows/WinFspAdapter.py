@@ -1,11 +1,11 @@
 from winfspy import BaseFileSystemOperations
 from winfspy.plumbing.exceptions import NTStatusObjectNameNotFound, NTStatusEndOfFile, NTStatusError, NTStatusMediaWriteProtected
 from winfspy.plumbing.status import NTSTATUS
-from VirtualFileSystem import VirtualFileSystem
-from EntryHandle import EntryHandle
-from WindowsUtils import unix_to_filetime, calculate_allocation_size
-from EntryMetadata import EntryMetadata
-from WindowsSecurityUtils import create_security_descriptor
+from immich_drive.filesystem.VirtualFileSystem import VirtualFileSystem
+from immich_drive.filesystem.EntryHandle import EntryHandle
+from immich_drive.filesystem.EntryMetadata import EntryMetadata
+from .WindowsUtils import unix_to_filetime, calculate_allocation_size
+from .WindowsSecurityUtils import create_security_descriptor
 
 class WinFspAdapter(BaseFileSystemOperations):
     def __init__(self, virtual_filesystem : VirtualFileSystem):
@@ -152,4 +152,3 @@ class WinFspAdapter(BaseFileSystemOperations):
 
     def flush(self, file_context):
         pass
-    

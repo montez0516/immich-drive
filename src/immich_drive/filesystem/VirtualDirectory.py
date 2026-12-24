@@ -1,7 +1,8 @@
-from VirtualEntry import VirtualEntry
-from EntryMetadata import EntryMetadata
-from EntryAttributes import EntryAttributes
-from WindowsPathUtils import validate_filename
+from .VirtualEntry import VirtualEntry
+from .EntryMetadata import EntryMetadata
+from .EntryAttributes import EntryAttributes
+from .PathUtils import validate_filename
+
 
 class VirtualDirectory(VirtualEntry):
     def __init__(self, name : str):

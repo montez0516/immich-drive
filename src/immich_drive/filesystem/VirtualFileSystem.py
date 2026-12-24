@@ -1,10 +1,10 @@
 from pathlib import PureWindowsPath
-from VirtualEntry import VirtualEntry
-from VirtualDirectory import VirtualDirectory
-from VirtualFile import VirtualFile
-from EntryHandle import EntryHandle
-from EntryMetadata import EntryMetadata
-from VolumeInfo import VolumeInfo
+from .VirtualEntry import VirtualEntry
+from .VirtualDirectory import VirtualDirectory
+from .VirtualFile import VirtualFile
+from .EntryHandle import EntryHandle
+from .EntryMetadata import EntryMetadata
+from .VolumeInfo import VolumeInfo
 
 
 class VirtualFileSystem:

@@ -2,8 +2,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from VirtualDirectory import VirtualDirectory
-from EntryMetadata import EntryMetadata
+    from .VirtualDirectory import VirtualDirectory
+from .EntryMetadata import EntryMetadata
 
 class VirtualEntry:
     def __init__(self, name : str, metadata : EntryMetadata):

@@ -1,4 +1,4 @@
-from VirtualEntry import VirtualEntry
+from .VirtualEntry import VirtualEntry
 
 class EntryHandle:
     def __init__(self, entry : VirtualEntry):

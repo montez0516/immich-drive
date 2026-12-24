@@ -1,6 +1,6 @@
-from VirtualEntry import VirtualEntry
-from EntryMetadata import EntryMetadata
-from EntryAttributes import EntryAttributes
+from .VirtualEntry import VirtualEntry
+from .EntryMetadata import EntryMetadata
+from .EntryAttributes import EntryAttributes
 
 class VirtualFile(VirtualEntry):
     def __init__(self, name : str, data : bytes):

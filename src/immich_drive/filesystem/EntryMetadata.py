@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from EntryAttributes import EntryAttributes
+from .EntryAttributes import EntryAttributes
 import time
 
 @dataclass
