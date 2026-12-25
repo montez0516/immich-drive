@@ -1,7 +1,7 @@
 from immich_drive.filesystem import VirtualFileSystem
 from .WinFspAdapter import WinFspAdapter
 from winfspy import FileSystem
-from immich_drive.filesystem import VirtualEntry
+from immich_drive.filesystem import VirtualDirectory
 
 class Mount():
     def __init__(self, volume_label : str = "Immich Drive", total_size : int = 1024 ** 4):
@@ -43,7 +43,7 @@ class Mount():
         self._fs.stop()
 
     @property
-    def root(self) -> VirtualEntry:
+    def root(self) -> VirtualDirectory:
         return self._vfs.root
 
     
