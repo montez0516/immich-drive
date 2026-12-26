@@ -1,5 +1,6 @@
 from requests import Session
 from urllib.parse import urljoin
+import time
 
 class ImmichClient:
     def __init__(self, server_url : str, api_key : str):
@@ -13,7 +14,13 @@ class ImmichClient:
         }
         self._auth = False
         self.authenticate()
-
+        self._stats = {
+            "http_reqs":0,
+            "total_bytes":0,
+            "request_sizes":[],
+            "response_times":[],
+            "byte_ranges":[]
+        }
     def endpoint(self, endpoint : str):
         url = urljoin(self._url, endpoint)
         return url
@@ -32,11 +39,14 @@ class ImmichClient:
             return assets.json()["assets"]["items"]
 
     def get_asset_content(self, id : str, offset : int, length : int) -> bytes:
+        start = time.perf_counter()
         with self._session.get(self.endpoint(f"assets/{id}/original"), headers={"Range":f"bytes={offset}-{(offset + length) - 1}"}) as asset:
             asset.raise_for_status()
+            elapsed = time.perf_counter() - start
+            self._stats["http_reqs"] += 1
+            self._stats["total_bytes"] += length
+            self._stats["request_sizes"].append(length)
+            self._stats["response_times"].append(elapsed)
+            self._stats["byte_ranges"].append(f"{offset}-{(offset + length) - 1}")
             content = asset.content
             return content
-    def get_asset_thumbnail(self, id : str):
-        with self._session.get(self.endpoint(f"assets/{id}/thumbnail")) as thmb:
-            thmb.raise_for_status()
-            return thmb.content

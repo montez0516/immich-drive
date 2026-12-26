@@ -1,9 +1,9 @@
 import os
 from immich_drive.immich import ImmichClient
 from immich_drive.windows import Mount
-from immich_drive.filesystem import VirtualFile
-from immich_drive.immich import convert_heic
-import random
+from immich_drive.filesystem import VirtualFile, handle_existing_filename
+import json
+
 api = os.getenv("IMMICH_URL")
 api_key = os.getenv("IMMICH_KEY")
 
@@ -21,9 +21,14 @@ for asset in assets:
     try:
         root.add_child(asset_file)
     except FileExistsError as exc:
-        f, e = os.path.splitext(asset["originalFileName"])
-        n = f + f"({random.randint(1, 99)})" + e
-        asset_file._name = n
-        root.add_child(asset_file)
+        count = 1
+        while True:
+            new_name = handle_existing_filename(asset["originalFileName"], count)
+            asset_file._name = new_name
+            try:
+                root.add_child(asset_file)
+                break
+            except FileExistsError as e:
+                count += 1
 
 mnt.start()

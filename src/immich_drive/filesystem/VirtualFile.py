@@ -16,7 +16,6 @@ class VirtualFile(VirtualEntry):
         self._callback = callback
 
     def read(self, offset : int, length : int) -> bytes:
-        print(self.name, offset, length, self.metadata.size)
         content = b''
         if self._callback is not None:
             content = self._callback(offset, length)
